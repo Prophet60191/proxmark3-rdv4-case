@@ -34,7 +34,7 @@ The card rests on the antenna, so its height matters. The case assumes the anten
 
 | File | Part | Print orientation |
 |---|---|---|
-| `stl/Case_body.stl` | Case body | Flat on its back, with the nut pockets on the plate |
+| `stl/Case_body.stl` | Case body, with breakaway supports built in (see *Printing*) | Flat on its back, with the nut pockets on the plate |
 | `stl/Top_plate.stl` | Top plate: covers the electronics and the reader; has the button hole | Upside down, top face on the plate |
 | `stl/Cover.stl` | Antenna cover | Upside down, top face on the plate |
 | `step/*.step` | The same three parts as exact solids, for editing in any CAD program | |
@@ -50,7 +50,7 @@ The board's third mounting hole sits on a locating pin, so it needs no screw.
 
 ## Printing
 
-Printed on a Bambu Lab P1S, 0.4 mm nozzle, **Bambu PETG Basic**. No supports.
+Printed on a Bambu Lab P1S, 0.4 mm nozzle, **Bambu PETG Basic**. **Leave slicer supports off:** the case has its own breakaway supports built in.
 
 | Setting | Value | Why |
 |---|---|---|
@@ -65,27 +65,35 @@ Printed on a Bambu Lab P1S, 0.4 mm nozzle, **Bambu PETG Basic**. No supports.
 
 The case alone takes about 1 h 10 min (38 g); all three parts on one plate take about 1 h 30 min (55 g).
 
+**Built-in supports.** The card slot and the USB opening have flat ceilings that print over air, and without help they string. The case body includes thin **breakaway ribs** (0.6 mm, about one line) that stand on each opening's floor and stop one layer (0.2 mm) under the ceiling, so the ceiling prints as short bridges:
+- **8 ribs in the card slot** (left wall), about 6.9 mm apart.
+- **2 ribs in the USB opening** (right wall).
+
+**After printing, remove them** before assembly. Push each rib sideways with a small screwdriver or flush cutters: it snaps at the floor. Trim any nub left on the floor with a knife, so the card and the USB plug slide in freely.
+
 **Dry your PETG first.** Damp filament is the main cause of stringing. The nut-pocket ceilings print as short bridges (5.8 mm), which PETG handles cleanly.
 
 ## Assembly
 
-1. **Remove the factory shell** from the Proxmark3 RDV4.01, leaving the bare board with the antenna on it.
-2. **Nuts:** press an M3 nut into each hex pocket on the back of the case.
-3. **Board:** set the board on its posts, with the third hole over the locating pin and the USB port toward the side opening. Drive the two M3 × 8 screws down through the board into the nuts. Snug them; don't overtighten.
-4. **Card reader:** drop the clear clip into its pocket at the bottom end and slide it under the roof, so its card slot lines up with the opening in the side wall.
-5. **Strip:**
+1. **Snap out the support ribs** in the card slot and the USB opening (see *Printing*).
+2. **Remove the factory shell** from the Proxmark3 RDV4.01, leaving the bare board with the antenna on it.
+3. **Nuts:** press an M3 nut into each hex pocket on the back of the case.
+4. **Board:** set the board on its posts, with the third hole over the locating pin and the USB port toward the side opening. Drive the two M3 × 8 screws down through the board into the nuts. Snug them; don't overtighten.
+5. **Card reader:** drop the clear clip into its pocket at the bottom end and slide it under the roof, so its card slot lines up with the opening in the side wall.
+6. **Strip:**
    - Run the reader's strip through the gap in the wall between the reader and the board.
    - Fold the spare length into the channel in the floor under the board.
    - Plug the SIM tip into the Proxmark's SIM slot.
-6. **Lids:** slide the **top plate** in along the side grooves from the bottom end, and the **antenna cover** in from the top end. Each clicks home over a hook.
+7. **Lids:** slide the **top plate** in along the side grooves from the bottom end, and the **antenna cover** in from the top end. Each clicks home over a hook.
 
 **Opening a lid:** lift its end slightly with a fingernail at the small notch beside the clip, then slide it out. The clips have square faces, so a lid can't be pulled out without lifting it. That keeps it shut in a bag.
 
 ## Version history
 
-Versions 2, 2.2, 2.3 and 2.4 were printed and fitted to the hardware above. Each fault a print showed was fixed in the next version.
+Versions 2, 2.2, 2.3 and 2.4 were printed and fitted to the hardware above; v2.5 adds only the support ribs. Each fault a print showed was fixed in the next version.
 
-- **v2.4** (current):
+- **v2.5** (current): breakaway support ribs built into the card slot and the USB opening, whose ceilings strung on the v2.4 print.
+- **v2.4:**
   - The card slot's lower edge is 1.5 mm lower, so cards enter cleanly.
   - The floor is 1 mm thicker, so the M3 nuts now sit in hex pockets in the back.
   - The screws now go in from the top. The countersunk screws from the back are gone.
