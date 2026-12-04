@@ -5,12 +5,12 @@ A 3D-printed PETG case that holds a **bare Proxmark3 RDV4.01 board** (factory sh
 ![Exploded view: case body, top plate and antenna cover](images/exploded.png)
 
 - The **card reader's slot stays open**, so cards push straight in.
-- The **antenna sits under a slide-off cover.** With the cover off, a card lies flat across the antenna.
+- The **antenna sits under a slide-off cover.** With the cover off, a card lies flat on the antenna, centred and held between two guide rails and a stop, so it lands in the same place every time.
 - The **button** is reachable through the top plate, and the **USB port** is open on the side.
 - The reader's **flat strip is routed inside** to the Proxmark's SIM slot, with a channel in the floor for the spare length.
 - **Two sliding lids** lock with hook clips: a top plate over the electronics and the reader, and a cover over the antenna.
 
-Outside size: **94 × 94.5 × 14.4 mm**.
+Outside size: **108.9 × 94.5 × 14.4 mm**.
 
 ## Check your hardware first
 
@@ -28,15 +28,15 @@ This case was designed and test-fitted around **one specific combination**. It i
 - the stock antenna (untested)
 - the **BlueShark** Bluetooth/battery add-on, which has no space in this case
 
-The card rests on the antenna, so its height matters. The case assumes the antenna's top is **3.7 mm above the board**. If a card doesn't lie flat on yours, check this first. The STEP files are included so you can adjust the case to your hardware.
+The card rests on the antenna, so its height matters. Its position matters too: the guide rails and the stop foot place a standard card centred across the antenna, with its far edge flush with the antenna's far edge. The case assumes the antenna's top is **3.7 mm above the board**. If a card doesn't lie flat on yours, check this first. The STEP files are included so you can adjust the case to your hardware.
 
 ## Parts
 
 | File | Part | Print orientation |
 |---|---|---|
 | `stl/Case_body.stl` | Case body, with breakaway supports built in (see *Printing*) | Flat on its back, with the nut pockets on the plate |
-| `stl/Top_plate.stl` | Top plate: covers the electronics and the reader; has the button hole | Upside down, top face on the plate |
-| `stl/Cover.stl` | Antenna cover | Upside down, top face on the plate |
+| `stl/Top_plate.stl` | Top plate: covers the electronics and the reader; has the button hole (shortened in v3) | Upside down, top face on the plate |
+| `stl/Cover.stl` | Antenna cover (wider and longer in v3, with channels over the rails and the stop) | Upside down, top face on the plate |
 | `step/*.step` | The same three parts as exact solids, for editing in any CAD program | |
 
 The STL files are in assembly position: turn the two lids over before printing.
@@ -63,7 +63,7 @@ Printed on a Bambu Lab P1S, 0.4 mm nozzle, **Bambu PETG Basic**. **Leave slicer 
 | Avoid crossing walls | On | Fewer strings inside the pockets |
 | Plate | Textured PEI | |
 
-The case alone takes about 1 h 10 min (38 g); all three parts on one plate take about 1 h 30 min (55 g).
+The case alone takes about 1 h 10 min (38 g); all three parts on one plate take about 1 h 45 min (65 g).
 
 **Built-in supports.** The card slot and the USB opening have flat ceilings that print over air, and without help they string. The case body includes thin **breakaway ribs** (0.6 mm, about one line) that stand on each opening's floor and stop one layer (0.2 mm) under the ceiling, so the ceiling prints as short bridges:
 - **8 ribs in the card slot** (left wall), about 6.9 mm apart.
@@ -90,9 +90,16 @@ The case alone takes about 1 h 10 min (38 g); all three parts on one plate take 
 
 ## Version history
 
-Versions 2, 2.2, 2.3 and 2.4 were printed and fitted to the hardware above; v2.5 adds only the support ribs. Each fault a print showed was fixed in the next version.
+Versions 2, 2.2, 2.3, 2.4 and 3 were printed and fitted to the hardware above; v2.5 adds only the support ribs. Each fault a print showed was fixed in the next version.
 
-- **v2.5** (current): breakaway support ribs built into the card slot and the USB opening, whose ceilings strung on the v2.4 print.
+- **v3** (current): repeatable card access.
+  - The card now lies on the antenna, centred across it, with its far edge flush with the antenna's far edge.
+  - The right wall moved out 14.9 mm. Two guide rails (0.5 mm clearance to the card on each side) and one stop foot hold the card in place.
+  - The top plate is shorter (36.4 mm long) and the antenna cover is wider and longer, with channels over the rails and the stop foot. The cover is only 1.2 mm thick over the stop foot.
+  - The new edges are rounded (r1.5 on the extension, r0.3 on the rail tops), and the far-end bottom edge has no seam between the old and new parts.
+  - Printed and fitted: the card sits well and both lids slide, lock and release.
+  - Not measured: the RF read performance at this card height and position.
+- **v2.5**: breakaway support ribs built into the card slot and the USB opening, whose ceilings strung on the v2.4 print.
 - **v2.4:**
   - The card slot's lower edge is 1.5 mm lower, so cards enter cleanly.
   - The floor is 1 mm thicker, so the M3 nuts now sit in hex pockets in the back.
@@ -114,9 +121,10 @@ Versions 2, 2.2, 2.3 and 2.4 were printed and fitted to the hardware above; v2.5
 ## Design notes
 
 - **Clearances:**
+  - The card has 0.5 mm of clearance to each guide rail.
   - The lids slide in a groove with 0.25 mm of clearance on each side and 0.2 mm above and below.
   - There is 1.3 mm of room past the antenna's end.
-  - A standard ID-1 card (85.6 mm) fits between the side walls with 0.8 mm to spare each side.
+  - A standard ID-1 card (85.6 mm) fits between the guide rails with 0.5 mm to spare each side.
 - **Clips:** the lids release with a lift of about 0.8 mm at the end. The estimated release force is 2–3 N.
 - **Modelled** in Plasticity. Every fit was checked on the meshes before printing: the lids sliding and locking, the screw paths, and the reader going in.
 
